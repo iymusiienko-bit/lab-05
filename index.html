@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div id="user-info" class="user-info"></div>
+
+        <h1>Мій Менеджер Завдань</h1>
+
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Пошук завдань за текстом...">
+        </div>
+
+        <form id="task-form" class="task-form">
+            <input type="text" id="task-input" placeholder="Що потрібно зробити?" required>
+            <button type="submit" id="add-task-btn" disabled>Додати</button>
+        </form>
+
+        <div class="control-panel">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Всі</button>
+                <button class="filter-btn" data-filter="active">Активні</button>
+                <button class="filter-btn" data-filter="completed">Виконані</button>
+            </div>
+            <div class="counter-container">
+                Активних завдань: <span id="task-counter">0</span>
+            </div>
+        </div>
+
+        <div id="loader" class="loader hidden">Завантаження даних...</div>
+
+        <ul class="task-list"></ul>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
