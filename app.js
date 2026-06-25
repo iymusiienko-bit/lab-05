@@ -1,6 +1,4 @@
-// ==========================================
 // ГЛОБАЛЬНИЙ СТАН ДОДАТКУ ТА ЕЛЕМЕНТИ DOM
-// ==========================================
 
 // Глобальні змінні для збереження стану
 let tasks = [];            // Масив для збереження завдань
@@ -18,9 +16,8 @@ const loader = document.getElementById('loader');
 const userInfoBlock = document.getElementById('user-info');
 const filterButtons = document.querySelectorAll('.filter-btn');
 
-// ==========================================
+
 // ДОПОМІЖНІ UX-ФУНКЦІЇ (ЛОАДЕР ТА ПОМИЛКИ)
-// ==========================================
 
 function showLoader() {
     loader.classList.remove('hidden');
@@ -31,11 +28,10 @@ function hideLoader() {
 }
 
 function showError(message) {
-    alert(message); // Зрозуміле та просте вікно помилки для користувача
+    alert(message); 
 }
 
 // Функція оптимізації пошуку (Debounce)
-// Запобігає занадто частому перемальовуванню списку при кожному натисканні клавіші
 function debounce(func, delay) {
     let timeoutId;
     return function (...args) {
@@ -46,9 +42,7 @@ function debounce(func, delay) {
     };
 }
 
-// ==========================================
 // ЛОГІКА РЕНДЕРИНГУ (ВІДОБРАЖЕННЯ В DOM)
-// ==========================================
 
 // Оновлення лічильника активних завдань
 function updateCounter() {
@@ -78,7 +72,7 @@ function createTaskElement(task) {
 
     const span = document.createElement('span');
     span.classList.add('task-title');
-    span.textContent = task.title; // Захист від XSS-атак
+    span.textContent = task.title; 
 
     const deleteBtn = document.createElement('button');
     deleteBtn.classList.add('task-delete');
@@ -117,9 +111,7 @@ function renderTasks() {
     updateCounter();
 }
 
-// ==========================================
 // АСИНХРОННА ВЗАЄМОДІЯ З API (GET, POST, PATCH, DELETE)
-// ==========================================
 
 // 1. GET — Первинне завантаження через Promise.all
 async function loadInitialData() {
@@ -187,7 +179,6 @@ taskForm.addEventListener('submit', async (e) => {
 });
 
 // 3 та 4. ДЕЛЕГУВАННЯ ПОДІЙ (PATCH та DELETE через один обробник)
-// Замість вішання слухачів на кожну кнопку, слухаємо події на всьому списку <ul>
 
 // А) Обробка кліку на кнопку "Видалити" (DELETE)
 taskList.addEventListener('click', async (e) => {
@@ -240,16 +231,14 @@ taskList.addEventListener('change', async (e) => {
             updateCounter();
         } catch (error) {
             showError(error.message);
-            e.target.checked = !newStatus; // Роллбек (повертаємо чекбокс назад у разі помилки)
+            e.target.checked = !newStatus; 
         } finally {
             hideLoader();
         }
     }
 });
 
-// ==========================================
 // ОБРОБНИКИ ІНШИХ ПОДІЙ КОРИСТУВАЧА
-// ==========================================
 
 // Перевірка інпуту для блокування/деблокування кнопки "Додати"
 taskInput.addEventListener('input', () => {
@@ -285,7 +274,5 @@ filterButtons.forEach(btn => {
     });
 });
 
-// ==========================================
 // СТАРТ ПРОЄКТУ
-// ==========================================
 loadInitialData();
